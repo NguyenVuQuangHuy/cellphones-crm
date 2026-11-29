@@ -11,7 +11,6 @@ defined('ABSPATH') || exit;
 
 // These APIs are provided by WordPress; the editor may not have its stubs indexed.
 // @intelephense-ignore-start
-require_once __DIR__ . '/custom-app/admin.php';
 
 function cellphones_portal_assets(): void 
 {

@@ -16,7 +16,7 @@ function cellphone_warrantly_dates(string $Datedone): array {
     $end = $start->modify('+365 days');
 
     return [
-        'start' => $start->format('d/m/Y'),
-        'end' => $end->format('d/m/Y'),
+        'start' => $start->format('Y/m/d'),
+        'end' => $end->format('Y/m/d'),
     ];
 }

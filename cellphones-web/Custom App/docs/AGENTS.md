@@ -49,7 +49,7 @@ Không chuyển sang task khác khi task hiện tại chưa được nghiệm th
 - Sử dụng WordPress và PHP hiện có; mở rộng plugin trong repository `cellphones-crm`.
 - Không triển khai FastAPI hoặc backend độc lập.
 - Odoo quản lý chứng từ nghiệp vụ gốc; MariaDB quản lý hồ sơ bảo hành và dữ liệu vận hành WordPress.
-- Thời hạn bảo hành mặc định là một năm kể từ ngày mua; theo quy ước demo hiện tại, ngày giao máy thành công được xem là ngày mua.
+- Thời hạn bảo hành mặc định là 365 ngày kể từ ngày mua; theo quy ước demo hiện tại, ngày hoàn tất giao khách theo múi giờ `Asia/Ho_Chi_Minh` là ngày mua và ngày bắt đầu bảo hành. Ngày hết hạn là ngày cuối còn hiệu lực.
 - Không sao chép toàn bộ dữ liệu CRM vào MariaDB; ưu tiên ID tham chiếu đến chứng từ Odoo.
 - Gemini chỉ được truy vấn dữ liệu qua các hàm đọc được cấp phép. Không dùng AI để quyết định kết quả bảo hành.
 - Giữ xử lý webhook đơn giản theo Architecture MVP; xác thực nguồn gọi và chống tạo trùng hồ sơ.

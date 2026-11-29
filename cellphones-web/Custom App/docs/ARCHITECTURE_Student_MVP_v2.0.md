@@ -18,7 +18,7 @@ Mở rộng plugin WordPress hiện có để tự kích hoạt bảo hành, tra
 | Tích hợp | REST API, webhook HTTPS xử lý trực tiếp, Gemini Function Calling |
 | Triển khai | Docker Compose WordPress + MariaDB hiện có |
 
-**Đã chốt:** MariaDB lưu hồ sơ bảo hành; hạn chung một năm từ ngày mua. **Quy ước demo theo PRD:** ngày hoàn tất giao khách là ngày mua; không bắt buộc tạo trường ngày bảo hành trên Odoo lot. Chưa dùng FastAPI, queue/worker/cron riêng, retry tự động, RAG hoặc đồng bộ toàn bộ CRM. Không sửa WordPress core.
+**Đã chốt:** MariaDB lưu hồ sơ bảo hành; hạn chung 365 ngày từ ngày mua. **Quy ước demo theo PRD:** ngày hoàn tất giao khách là ngày mua; không bắt buộc tạo trường ngày bảo hành trên Odoo lot. Chưa dùng FastAPI, queue/worker/cron riêng, retry tự động, RAG hoặc đồng bộ toàn bộ CRM. Không sửa WordPress core.
 
 ## 2. Sơ đồ tổng thể — hệ thống gồm những gì?
 
@@ -94,7 +94,7 @@ Bảng mới: `{prefix}cellphones_warranty_records` (prefix thực tế của Wo
 
 - `UNIQUE(odoo_picking_id, odoo_lot_id)` (hai cột NOT NULL): cùng phiếu và lot không sinh hồ sơ trùng; index IMEI để tra nhanh. Không đặt UNIQUE chỉ theo IMEI vì có thể có lần bán khác. Dùng WordPress `$wpdb` với truy vấn tham số hóa.
 - Chỉ tính trạng thái Còn hạn/Hết hạn khi có đủ căn cứ; không lưu cố định trạng thái theo thời gian. Không tự gia hạn hoặc ghi đè lần mua cũ khi nhận lại webhook; nếu nhiều hồ sơ/lần bán mơ hồ thì yêu cầu kiểm tra lại.
-- Quy tắc demo: `purchase_date = warranty_start = ngày hoàn tất giao khách`, `warranty_end = purchase_date + 1 năm lịch` theo `Asia/Ho_Chi_Minh`; 29/02 → 28/02 nếu năm sau không nhuận. Ngày cuối vẫn còn hạn. Trên Ticket xét tại ngày tiếp nhận nếu có, nếu không dùng ngày xác minh và ghi rõ.
+- Quy tắc demo: `purchase_date = warranty_start = ngày hoàn tất giao khách` theo `Asia/Ho_Chi_Minh`. Tính `warranty_end = warranty_start + 365 ngày`. Ngày cuối vẫn còn hạn. Trên Ticket xét tại ngày tiếp nhận nếu có, nếu không dùng ngày xác minh và ghi rõ.
 
 ### Mapping Odoo cần kiểm chứng trước khi lập trình
 
@@ -119,7 +119,7 @@ flowchart TD
     B --> C[PHP xác thực và đọc lại Odoo]
     C --> D{Thực giao đúng điều kiện và có serial?}
     D -->|Không| E[Không kích hoạt / báo thiếu dữ liệu]
-    D -->|Có| F[Tính hạn 1 năm cho từng máy]
+    D -->|Có| F[Tính hạn 365 ngày cho từng máy]
     F --> G[Lưu MariaDB theo picking + lot]
     G --> H[Trả kết quả xử lý]
 ```
