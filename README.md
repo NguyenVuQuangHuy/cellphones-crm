@@ -1,5 +1,21 @@
 # CellphoneS CRM Customer Portal
 
+## Custom App IMEI trong WordPress
+
+Chạy `docker compose up -d`, kích hoạt **CellphoneS CRM Portal**, rồi mở **Cổng nhân viên** ở chân website. Trên máy này có thể mở trực tiếp [trang nhân viên](http://127.0.0.1:8081/?cellphones_staff=1). Quản trị viên hoặc tài khoản có vai trò **Nhân viên IMEI** được xem danh sách, lọc một phần serial và chọn một máy để xem lịch sử. Danh sách có 25 hồ sơ mỗi trang. Gemini dùng khóa `GEMINI_API_KEY` trong `.env`. Người dùng nhập câu hỏi và mã cần tra ngay trong tin nhắn. Cuộc trò chuyện giữ bốn lượt hỏi đáp gần nhất trong tab đang mở.
+
+### Nhận sự kiện Odoo
+
+1. Dùng địa chỉ HTTPS mà Odoo truy cập được. Website Docker chỉ lắng nghe ở loopback. Khi có reverse proxy, cấu hình HTTPS tại máy chủ WordPress từ proxy tin cậy.
+2. Đặt khóa ngẫu nhiên tối thiểu 32 ký tự vào `CELLPHONES_WEBHOOK_SECRET` trong `.env`. Bên gửi phải xác thực bằng header `X-Cellphones-Webhook`. Nếu Studio chỉ cho nhập URL và chọn trường, dùng một đầu chuyển tiếp đã xác thực nguồn Odoo để thêm header. Không đặt khóa vào URL.
+3. Trong Studio → Automation rules, tạo quy tắc cho phiếu giao `stock.picking` khi trạng thái chuyển sang `done`, lọc giao bán ra khách. Chọn **Send Webhook Notification**, gửi ID tới `/wp-json/cellphones/v1/webhooks/odoo/delivery` trên máy chủ HTTPS. Với WordPress dùng permalink mặc định, đường dẫn tương ứng là `/?rest_route=/cellphones/v1/webhooks/odoo/delivery`.
+4. Tạo quy tắc cho `helpdesk.ticket` khi tạo hoặc thay đổi IMEI, đơn bán, biến thể hay nơi tiếp nhận. Gửi tới đường dẫn tương tự kết thúc bằng `/ticket`. Chỉ theo dõi các trường đầu vào để việc ghi chú nội bộ không kích hoạt lại quy tắc. WordPress nhận `_model` và `_id`, rồi đọc lại chứng từ từ Odoo trước khi lưu.
+5. Để nhập các máy đã giao trước khi bật Automation, chạy lệnh dưới đây tại thư mục dự án. Lệnh đọc các dòng giao thực tế theo serial và ghi hồ sơ vào MariaDB local. Có thể chạy lại khi cần đối soát. Cùng phiếu giao và lot dùng chung một hồ sơ, ngày bảo hành đã có được giữ lại.
+
+```powershell
+docker compose exec wordpress php /var/www/html/wp-content/plugins/cellphones-portal/custom-app/import-deliveries.php
+```
+
 Cổng khách hàng phục vụ đồ án CRM, xây dựng bằng WordPress và plugin PHP riêng. Website minh họa danh mục sản phẩm, tư vấn mua hàng, đặt COD, tiếp nhận bảo hành và tra cứu tiến độ. Backend nghiệp vụ có thể chạy bằng dữ liệu mô phỏng hoặc kết nối Odoo JSON-2.
 
 > Đây là bản mô phỏng học thuật, không phải website chính thức hay kênh bán hàng của CellphoneS. Không dùng để nhận đơn hàng thật nếu chưa được đơn vị sở hữu hệ thống cho phép và chưa hoàn thiện các thông tin, chính sách cần thiết.

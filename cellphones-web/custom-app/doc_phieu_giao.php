@@ -4,13 +4,22 @@ if (PHP_SAPI !== 'cli') {
     exit;
 }
 
-require_once __DIR__ . '/../config.php';
-require_once __DIR__ . '/../odoo-client.php';
+require_once __DIR__ . '/odoo.php';
 
-$idPhieu = 18;
+$idPhieu = filter_var($argv[1] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+if ($idPhieu === false) {
+    fwrite(STDERR, "Cách dùng: php doc_phieu_giao.php <ID phiếu giao>\n");
+    exit(1);
+}
 
-$yeuCau = [
-    'domain' => [['id', '=', $idPhieu]],
-    'fields' => ['name', 'state', 'date_done'],
-    'limit' => 1,
-];
+try {
+    $phieu = cps_imei_read('stock.picking', [['id', '=', $idPhieu]], ['name', 'state', 'date_done'], 1);
+    if (!$phieu) {
+        fwrite(STDERR, "Không tìm thấy phiếu giao.\n");
+        exit(1);
+    }
+    print_r($phieu[0]);
+} catch (Throwable $e) {
+    fwrite(STDERR, "Đọc Odoo thất bại. Kiểm tra kết nối và quyền đọc phiếu giao.\n");
+    exit(1);
+}

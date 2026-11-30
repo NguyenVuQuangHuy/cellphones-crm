@@ -8,6 +8,7 @@
  */
 
 defined('ABSPATH') || exit;
+require_once __DIR__ . '/custom-app/bootstrap.php';
 
 // These APIs are provided by WordPress; the editor may not have its stubs indexed.
 // @intelephense-ignore-start
@@ -48,6 +49,7 @@ function cellphones_portal_shortcode(): string
         ? 'Danh mục, giá, tồn kho và trạng thái là dữ liệu trình diễn; không phải báo giá hoặc cam kết cung cấp hàng. Giỏ hàng và đặt COD chỉ mô phỏng, không xác lập giao dịch. Website không phải kênh bán hàng chính thức và không đại diện CellphoneS.'
         : 'CẢNH BÁO: Website đang kết nối hệ thống thật. Trước khi công khai nhận giao dịch, đơn vị vận hành cần bổ sung thông tin pháp nhân và liên hệ chính xác, điều kiện giao dịch và chính sách áp dụng; footer này không thay thế thủ tục pháp lý cần thiết.';
     $content = str_replace('<!-- COMMERCE-NOTICE -->', esc_html($commerceNotice), $content);
+    $content = str_replace('<!-- STAFF-PORTAL -->', '<a href="' . esc_url(cps_imei_app_url()) . '">Cổng nhân viên</a>', $content);
     return $content;
 }
 

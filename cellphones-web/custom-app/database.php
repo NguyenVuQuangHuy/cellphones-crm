@@ -10,9 +10,14 @@ function cellphones_save_warranty_record(array $hoSo): void
         "INSERT INTO `$table` (
             imei, odoo_picking_id, odoo_lot_id,
             odoo_product_id, odoo_order_id, odoo_customer_id,
-            branch_code, purchase_date, warranty_start, warranty_end
-        ) VALUES (%s, %d, %d, %d, %d, %d, %s, %s, %s, %s)
-        ON DUPLICATE KEY UPDATE id = id",
+            branch_code, purchase_date, warranty_start, warranty_end, created_at, updated_at
+        ) VALUES (%s, %d, %d, %d, %d, NULLIF(%d,0), NULLIF(%s,''), NULLIF(%s,''), NULLIF(%s,''), NULLIF(%s,''), UTC_TIMESTAMP(), UTC_TIMESTAMP())
+        ON DUPLICATE KEY UPDATE
+            imei = VALUES(imei), odoo_product_id = VALUES(odoo_product_id),
+            odoo_customer_id = VALUES(odoo_customer_id), odoo_order_id = VALUES(odoo_order_id),
+            branch_code = VALUES(branch_code), purchase_date = COALESCE(purchase_date, VALUES(purchase_date)),
+            warranty_start = COALESCE(warranty_start, VALUES(warranty_start)),
+            warranty_end = COALESCE(warranty_end, VALUES(warranty_end))",
         $hoSo['imei'],
         $hoSo['odoo_picking_id'],
         $hoSo['odoo_lot_id'],
@@ -28,4 +33,75 @@ function cellphones_save_warranty_record(array $hoSo): void
     if ($wpdb->query($sql) === false) {
         throw new RuntimeException('Không lưu được hồ sơ bảo hành.');
     }
+}
+
+function cps_imei_schema(): void {
+    global $wpdb;
+    if (get_option('cps_imei_schema') === '1') {
+        return;
+    }
+    $table = $wpdb->prefix . 'cellphones_warranty_records';
+    require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+    $charset = $wpdb->get_charset_collate();
+    dbDelta("CREATE TABLE $table (
+        id bigint unsigned NOT NULL AUTO_INCREMENT,
+        imei varchar(64) NOT NULL,
+        odoo_picking_id bigint unsigned NOT NULL,
+        odoo_lot_id bigint unsigned NOT NULL,
+        odoo_product_id bigint unsigned NOT NULL,
+        odoo_order_id bigint unsigned NOT NULL,
+        odoo_customer_id bigint unsigned DEFAULT NULL,
+        branch_code varchar(16) DEFAULT NULL,
+        purchase_date date DEFAULT NULL,
+        warranty_start date DEFAULT NULL,
+        warranty_end date DEFAULT NULL,
+        created_at datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        updated_at datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        PRIMARY KEY  (id),
+        UNIQUE KEY picking_lot (odoo_picking_id,odoo_lot_id),
+        KEY imei_lookup (imei)
+    ) $charset;");
+    $keys = $wpdb->get_results("SHOW INDEX FROM `$table` WHERE Key_name='picking_lot'", ARRAY_A);
+    $columns = array_column($keys ?: [], 'Column_name', 'Seq_in_index');
+    ksort($columns);
+    if (array_values($columns) !== ['odoo_picking_id','odoo_lot_id'] || (int)$keys[0]['Non_unique'] !== 0) {
+        throw new RuntimeException('Chưa tạo được bảng bảo hành.');
+    }
+    update_option('cps_imei_schema', '1');
+}
+
+function cps_imei_records(string $imei): array {
+    global $wpdb;
+    cps_imei_schema();
+    $table = $wpdb->prefix . 'cellphones_warranty_records';
+    $rows = $wpdb->get_results($wpdb->prepare(
+        "SELECT imei,odoo_picking_id,odoo_lot_id,odoo_product_id,odoo_order_id,branch_code,purchase_date,warranty_start,warranty_end
+         FROM `$table` WHERE imei=%s AND BINARY imei=BINARY %s ORDER BY id DESC", $imei, $imei
+    ), ARRAY_A);
+    if ($wpdb->last_error) {
+        throw new RuntimeException('Lỗi đọc hồ sơ.');
+    }
+    return $rows ?: [];
+}
+
+function cps_imei_list_records(mixed $search, int $page): array
+{
+    global $wpdb;
+    if (!is_string($search) || strlen($search) > 64 || $page > 10000000) {
+        throw new InvalidArgumentException('Bộ lọc hoặc số trang không hợp lệ.');
+    }
+    cps_imei_schema();
+    $table = $wpdb->prefix . 'cellphones_warranty_records';
+    $size = 25;
+    $pattern = '%' . $wpdb->esc_like(trim($search)) . '%';
+    $sql = $wpdb->prepare(
+        "SELECT imei, branch_code, purchase_date, warranty_end
+         FROM `$table` WHERE imei LIKE %s ORDER BY id DESC LIMIT %d OFFSET %d",
+        $pattern, $size + 1, ($page - 1) * $size
+    );
+    $rows = $wpdb->get_results($sql, ARRAY_A);
+    if ($wpdb->last_error) {
+        throw new RuntimeException('Không đọc được danh sách bảo hành.');
+    }
+    return ['rows' => array_slice($rows, 0, $size), 'has_next' => count($rows) > $size];
 }

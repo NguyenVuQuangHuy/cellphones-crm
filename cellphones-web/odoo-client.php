@@ -35,13 +35,3 @@ function result_rows(array $response): array {
     $value = $response['result'] ?? $response;
     return is_array($value) ? $value : [];
 }
-
-function created_id(array $response): int {
-    $value = $response['result'] ?? $response;
-    if (is_int($value)) return $value;
-    if (is_array($value)) {
-        if (isset($value[0]) && is_numeric($value[0])) return (int) $value[0];
-        if (isset($value['id'])) return (int) $value['id'];
-    }
-    throw new RuntimeException('Odoo không trả về ID bản ghi mới.');
-}
