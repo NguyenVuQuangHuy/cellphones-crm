@@ -1,0 +1,364 @@
+{
+  "SP-IP14-128": {
+    "name": "iPhone 14 128GB Trắng (VN/A)",
+    "file": "sp-ip14-128.webp",
+    "source": "https://cellphones.com.vn/iphone-14.html",
+    "specs": {
+      "Chipset": "Apple A15 Bionic 6 nhân",
+      "Kích thước màn hình": "6.1 inch",
+      "Công nghệ màn hình": "OLED"
+    }
+  },
+  "SP-IP15PM-256-TN": {
+    "name": "iPhone 15 Pro Max 256GB Titan Tự Nhiên (VN/A)",
+    "file": "sp-ip15pm-256-tn.webp",
+    "source": "https://cellphones.com.vn/iphone-15-pro-max.html",
+    "specs": {
+      "Chipset": "Apple A17 Pro 6 nhân",
+      "Kích thước màn hình": "6.7 inch",
+      "Công nghệ màn hình": "Super Retina XDR OLED"
+    }
+  },
+  "SP-IP15PM-256-TX": {
+    "name": "iPhone 15 Pro Max 256GB Titan Xanh (VN/A)",
+    "file": "sp-ip15pm-256-tx.webp",
+    "source": "https://cellphones.com.vn/iphone-15-pro-max.html",
+    "specs": {
+      "Chipset": "Apple A17 Pro 6 nhân",
+      "Kích thước màn hình": "6.7 inch",
+      "Công nghệ màn hình": "Super Retina XDR OLED"
+    }
+  },
+  "SP-IP15PM-512-TD": {
+    "name": "iPhone 15 Pro Max 512GB Titan Đen (VN/A)",
+    "file": "sp-ip15pm-512-td.webp",
+    "source": "https://cellphones.com.vn/iphone-15-pro-max.html",
+    "specs": {
+      "Chipset": "Apple A17 Pro 6 nhân",
+      "Kích thước màn hình": "6.7 inch",
+      "Công nghệ màn hình": "Super Retina XDR OLED"
+    }
+  },
+  "SP-IP18PM-512": {
+    "name": "iPhone 18 Pro Max 512GB Titan Đen (VN/A)",
+    "file": "sp-ip18pm-512.webp",
+    "source": "https://cellphones.com.vn/iphone-18-pro-max.html",
+    "specs": {
+      "Chipset": "Apple A20 Pro",
+      "Kích thước màn hình": "6.9 inch",
+      "Công nghệ màn hình": "Super Retina XDR"
+    }
+  },
+  "SP-AU-SONY-XM5": {
+    "name": "Tai Nghe Chụp Tai Sony WH-1000XM5 Đen",
+    "file": "sp-au-sony-xm5.webp",
+    "source": "https://cellphones.com.vn/tai-nghe-chup-tai-sony-wh-1000xm5.html",
+    "specs": {
+      "Phương thức điều khiển": "Cảm ứng chạm",
+      "Micro": "Có",
+      "Hãng sản xuất": "Sony"
+    }
+  },
+  "SP-AU-JBL-FL6": {
+    "name": "Loa Bluetooth JBL Flip 6 Đen",
+    "file": "sp-au-jbl-fl6.webp",
+    "source": "https://cellphones.com.vn/loa-bluetooth-jbl-flip-6.html",
+    "specs": {
+      "Hãng sản xuất": "JBL"
+    }
+  },
+  "SP-AU-AIRPODS4": {
+    "name": "Tai Nghe Bluetooth Apple AirPods 4 Chống Ồn (ANC)",
+    "file": "sp-au-airpods4.webp",
+    "source": "https://cellphones.com.vn/apple-airpods-4-chong-on-chu-dong.html",
+    "specs": {
+      "Chipset": "Chip tai nghe H2",
+      "Phương thức điều khiển": "Cảm biến lực",
+      "Micro": "Có"
+    }
+  },
+  "SP-LAP-LOQ15-16G": {
+    "name": "Laptop Lenovo LOQ 15IAX9 (i5-12450HX / 16GB / 512GB / RTX 3050)",
+    "file": "sp-lap-loq15-16g.webp",
+    "source": "https://cellphones.com.vn/laptop-lenovo-loq-15iax9-83gs001rvn.html",
+    "specs": {
+      "Kích thước màn hình": "15.6 inch"
+    }
+  },
+  "SP-LAP-LOQ15-1TB": {
+    "name": "Laptop Lenovo LOQ 15IAX9 Bản Nâng Cấp (16GB / 1TB SSD)",
+    "file": "sp-lap-loq15-16g.webp",
+    "source": "https://cellphones.com.vn/laptop-lenovo-loq-15iax9-83gs001rvn.html",
+    "specs": {
+      "Kích thước màn hình": "15.6 inch"
+    }
+  },
+  "SP-LAP-IDP5-16G": {
+    "name": "Laptop Lenovo IdeaPad Slim 5 14IMH9 (Ultra 5 / 16GB / 512GB)",
+    "file": "sp-lap-idp5-16g.webp",
+    "source": "https://cellphones.com.vn/laptop-lenovo-ideapad-slim-5-14imh9-83da006uvn.html",
+    "specs": {
+      "Kích thước màn hình": "14 inch"
+    }
+  },
+  "SP-LAP-HP-VIC16": {
+    "name": "Laptop HP Victus 16 (Ryzen 5 7640HS / 16GB / 512GB / RTX 4050)",
+    "file": "sp-lap-hp-vic16.webp",
+    "source": "https://cellphones.com.vn/laptop-hp-victus-16-s0143ax-9q990pa.html",
+    "specs": {
+      "Kích thước màn hình": "16.1 inch"
+    }
+  },
+  "SP-LAP-ASUSTUF-15": {
+    "name": "Laptop ASUS TUF Gaming F15 (i7-13620H / 16GB / 512GB / RTX 4060)",
+    "file": "sp-lap-asustuf-15.webp",
+    "source": "https://cellphones.com.vn/laptop-asus-tuf-gaming-f15-fx507vv-lp304w.html",
+    "specs": {
+      "Kích thước màn hình": "15.6 inch"
+    }
+  },
+  "SP-LAP-DELL-INS15": {
+    "name": "Laptop Dell Inspiron 15 3530 (i5-1335U / 16GB / 512GB)",
+    "file": "sp-lap-dell-ins15.webp",
+    "source": "https://cellphones.com.vn/laptop-dell-inspiron-15-3530-rpnrm.html",
+    "specs": {
+      "Kích thước màn hình": "15.6 inch"
+    }
+  },
+  "SP-LAP-ACER-N5": {
+    "name": "Laptop Acer Nitro V 15 (i5-13420H / 16GB / 512GB / RTX 3050)",
+    "file": "sp-lap-acer-n5.webp",
+    "source": "https://cellphones.com.vn/laptop-acer-nitro-v-15-anv15-41-r1jy.html",
+    "specs": {
+      "Kích thước màn hình": "15.6 inch"
+    }
+  },
+  "SP-LAP-ASUSZB-14": {
+    "name": "Laptop ASUS Zenbook 14 OLED (Ultra 5 / 16GB / 512GB)",
+    "file": "sp-lap-asuszb-14.webp",
+    "source": "https://cellphones.com.vn/laptop-asus-zenbook-14-oled-ux3405ma-pp151w.html",
+    "specs": {
+      "Kích thước màn hình": "14 inch"
+    }
+  },
+  "SP-LAP-MSI-MOD14": {
+    "name": "Laptop MSI Modern 14 (i5-1235U / 16GB / 512GB)",
+    "file": "sp-lap-msi-mod14.webp",
+    "source": "https://cellphones.com.vn/laptop-msi-modern-14-c12mo-660vn.html",
+    "specs": {
+      "Kích thước màn hình": "14 inch"
+    }
+  },
+  "SP-OP-R12-256": {
+    "name": "OPPO Reno12 5G 256GB Bạc Vũ Trụ",
+    "file": "sp-op-r12-256.webp",
+    "source": "https://cellphones.com.vn/dien-thoai-oppo-reno12-5g.html",
+    "specs": {
+      "Chipset": "MediaTek Dimensity 7300",
+      "Kích thước màn hình": "6.7 inch",
+      "Công nghệ màn hình": "AMOLED"
+    }
+  },
+  "SP-PK-GAN65W-3C": {
+    "name": "Củ Sạc Nhanh GaN 65W Baseus 3 Cổng (2C + 1A)",
+    "file": "sp-pk-gan65w-3c.webp",
+    "source": "https://cellphones.com.vn/cu-sac-nhanh-baseus-gan3-pro-2c-u-65w-kem-cap-type-c-to-type-c-1m-100w.html",
+    "specs": {
+      "Cổng sạc ra": "2 x Type-C, 1 x USB-A",
+      "Công suất sạc": "Sạc: 65W Cáp: 100 W",
+      "Chiều dài dây": "1 m"
+    }
+  },
+  "SP-PK-CHUOT-MX3S": {
+    "name": "Chuột Không Dây Logitech MX Master 3S Đen",
+    "file": "sp-pk-chuot-mx3s.webp",
+    "source": "https://cellphones.com.vn/chuot-khong-day-logitech-mx-master-3s.html",
+    "specs": {
+      "Độ phân giải": "200-8000 DPI",
+      "Kết nối": "Bluetooth USB Receiver",
+      "Hãng sản xuất": "Logitech"
+    }
+  },
+  "SP-SS-S25U-256": {
+    "name": "Samsung Galaxy S25 Ultra 256GB Xám Titan",
+    "file": "sp-ss-s25u-256.webp",
+    "source": "https://cellphones.com.vn/dien-thoai-samsung-galaxy-s25-ultra.html",
+    "specs": {
+      "Chipset": "Snapdragon 8 Elite dành cho Galaxy (3nm)",
+      "Kích thước màn hình": "6.9 inch",
+      "Công nghệ màn hình": "Dynamic AMOLED 2X"
+    }
+  },
+  "SP-SS-S25U-512": {
+    "name": "Samsung Galaxy S25 Ultra 512GB Đen Titan",
+    "file": "sp-ss-s25u-512.webp",
+    "source": "https://cellphones.com.vn/dien-thoai-samsung-galaxy-s25-ultra.html",
+    "specs": {
+      "Chipset": "Snapdragon 8 Elite dành cho Galaxy (3nm)",
+      "Kích thước màn hình": "6.9 inch",
+      "Công nghệ màn hình": "Dynamic AMOLED 2X"
+    }
+  },
+  "SP-SS-A55-128": {
+    "name": "Samsung Galaxy A55 5G 128GB Xanh Iceblue",
+    "file": "sp-ss-a55-128.webp",
+    "source": "https://cellphones.com.vn/samsung-galaxy-a55.html",
+    "specs": {
+      "Chipset": "Exynos 1480 4nm 2.4GHz",
+      "Kích thước màn hình": "6.6 inch",
+      "Công nghệ màn hình": "Super AMOLED"
+    }
+  },
+  "SP-SS-ZFL6-256": {
+    "name": "Samsung Galaxy Z Flip6 5G 256GB Xanh Mint",
+    "file": "sp-ss-zfl6-256.webp",
+    "source": "https://cellphones.com.vn/samsung-galaxy-z-flip-6.html",
+    "specs": {
+      "Chipset": "Snapdragon 8 Gen 3 for Galaxy Tăng lên 42% AI",
+      "Kích thước màn hình": "6.7 inch",
+      "Công nghệ màn hình": "Dynamic AMOLED 2X"
+    }
+  },
+  "SP-XM-14T-256": {
+    "name": "Xiaomi 14T Pro 5G 256GB Đen Titan",
+    "file": "sp-xm-14t-256.webp",
+    "source": "https://cellphones.com.vn/xiaomi-14t-pro.html",
+    "specs": {
+      "Chipset": "MediaTek Dimensity 9300+",
+      "Kích thước màn hình": "6.67 inch",
+      "Công nghệ màn hình": "AMOLED"
+    }
+  },
+  "SP-XM-RN13P-128": {
+    "name": "Xiaomi Redmi Note 13 Pro 5G 128GB Tím",
+    "file": "sp-xm-rn13p-128.webp",
+    "source": "https://cellphones.com.vn/xiaomi-redmi-note-13-pro-5g.html",
+    "specs": {
+      "Chipset": "Snapdragon 7s Gen 2 8 nhân",
+      "Kích thước màn hình": "6.67 inch",
+      "Công nghệ màn hình": "AMOLED"
+    }
+  },
+  "SP-TAB-XM-PAD6": {
+    "name": "Xiaomi Pad 6 8GB 256GB Xám",
+    "file": "sp-tab-xm-pad6.webp",
+    "source": "https://cellphones.com.vn/xiaomi-pad-6.html",
+    "specs": {
+      "Chipset": "Qualcomm Snapdragon 870 5G (7 nm)",
+      "Kích thước màn hình": "11 inch",
+      "Công nghệ màn hình": "IPS LCD"
+    }
+  },
+  "SP-TAB-SS-S9FE": {
+    "name": "Samsung Galaxy Tab S9 FE WiFi 128GB Xám",
+    "file": "sp-tab-ss-s9fe.webp",
+    "source": "https://cellphones.com.vn/samsung-galaxy-tab-s9-fe.html",
+    "specs": {
+      "Chipset": "Exynos 1380",
+      "Kích thước màn hình": "10.9 inch",
+      "Công nghệ màn hình": "TFT LCD"
+    }
+  },
+  "SP-SW-GARMIN-165": {
+    "name": "Đồng hồ Garmin Forerunner 165 Đen",
+    "file": "sp-sw-garmin-165.webp",
+    "source": "https://cellphones.com.vn/dong-ho-thong-minh-garmin-forerunner-165.html",
+    "specs": {
+      "Kích thước màn hình": "1.2 inch",
+      "Công nghệ màn hình": "AMOLED",
+      "Đường kính mặt": "43mm"
+    }
+  },
+  "SP-SW-SS-GW7": {
+    "name": "Samsung Galaxy Watch7 40mm Bluetooth Xanh",
+    "file": "sp-sw-ss-gw7.webp",
+    "source": "https://cellphones.com.vn/samsung-galaxy-watch-7.html",
+    "specs": {
+      "Kích thước màn hình": "1.31 inch",
+      "Công nghệ màn hình": "Super AMOLED",
+      "Đường kính mặt": "40mm"
+    }
+  },
+  "SP-MAC-M3-256": {
+    "name": "Apple MacBook Air M3 13 inch 16GB 256GB Starlight",
+    "file": "sp-mac-m3-256.webp",
+    "source": "https://cellphones.com.vn/macbook-air-m3-13-inch-2024-16gb-256gb.html",
+    "specs": {
+      "Kích thước màn hình": "13.6 inch"
+    }
+  },
+  "SP-MAC-M3-512": {
+    "name": "Apple MacBook Air M3 13 inch 16GB 512GB Midnight",
+    "file": "sp-mac-m3-512.webp",
+    "source": "https://cellphones.com.vn/macbook-air-m3-13-inch-2024-16gb-256gb.html",
+    "specs": {
+      "Kích thước màn hình": "13.6 inch"
+    }
+  },
+  "SP-MAC-P14M4-512": {
+    "name": "Apple MacBook Pro 14 M4 16GB 512GB Space Black",
+    "file": "sp-mac-p14m4-512.webp",
+    "source": "https://cellphones.com.vn/macbook-pro-14-inch-m4-16gb-512gb.html",
+    "specs": {
+      "Kích thước màn hình": "14.2 inch"
+    }
+  },
+  "SP-TAB-IPADG10-64": {
+    "name": "iPad Gen 10 10.9 inch WiFi 64GB Bạc",
+    "file": "sp-tab-ipadg10-64.webp",
+    "source": "https://cellphones.com.vn/ipad-10-9-inch-2022.html",
+    "specs": {
+      "Chipset": "Apple A14 Bionic 6 nhân",
+      "Kích thước màn hình": "10.9 inch",
+      "Công nghệ màn hình": "IPS LCD"
+    }
+  },
+  "SP-TAB-IPADAIR6-128": {
+    "name": "iPad Air 6 M2 11 inch WiFi 128GB Xanh Dương",
+    "file": "sp-tab-ipadair6-128.webp",
+    "source": "https://cellphones.com.vn/ipad-air-6-m2-11-inch.html",
+    "specs": {
+      "Chipset": "Apple M2",
+      "Kích thước màn hình": "10.86 inch",
+      "Công nghệ màn hình": "Liquid Retina"
+    }
+  },
+  "SP-PK-CAP-CC100W": {
+    "name": "Cáp Sạc Nhanh Baseus Type-C to Type-C 100W 2m",
+    "file": "sp-pk-cap-cc100w.webp",
+    "source": "https://cellphones.com.vn/cap-sac-nhanh-baseus-cafule-pd-2-0-100w-type-c-to-type-c-20v-5a-2m.html",
+    "specs": {
+      "Công suất sạc": "100W",
+      "Đầu ra": "Type-C",
+      "Chiều dài dây": "2 mét"
+    }
+  },
+  "SP-PK-SDP-ANK10K": {
+    "name": "Pin Sạc Dự Phòng Anker PowerCore 10000mAh 22.5W",
+    "file": "sp-pk-sdp-ank10k.webp",
+    "source": "https://cellphones.com.vn/pin-sac-du-phong-anker-powercore-10000mah-22-5w-a1388.html",
+    "specs": {
+      "Cổng sạc ra": "1 x USB-C 1 x USB-A 1 x Cáp USB-C",
+      "Công suất sạc": "22.5W",
+      "Hãng sản xuất": "Anker"
+    }
+  },
+  "SP-PK-APPLE-20W": {
+    "name": "Củ Sạc Nhanh Apple 20W Type-C Chính Hãng (VN/A)",
+    "file": "sp-pk-apple-20w.webp",
+    "source": "https://cellphones.com.vn/cu-sac-nhanh-iphone-20w-pd-type-c.html",
+    "specs": {
+      "Công suất sạc": "20W",
+      "Đầu ra": "USB-C",
+      "Hãng sản xuất": "Apple Chính hãng"
+    }
+  },
+  "SP-ROG-8P-512": {
+    "name": "ASUS ROG Phone 8 Pro 512GB Đen Phantom",
+    "file": "sp-rog-8p-512.webp",
+    "source": "https://cellphones.com.vn/asus-rog-phone-8-pro.html",
+    "specs": {
+      "Công nghệ NFC": "Có"
+    }
+  }
+}

@@ -9,6 +9,7 @@
 
 defined('ABSPATH') || exit;
 require_once __DIR__ . '/custom-app/bootstrap.php';
+require_once __DIR__ . '/store-account.php';
 
 // These APIs are provided by WordPress; the editor may not have its stubs indexed.
 // @intelephense-ignore-start
@@ -16,8 +17,13 @@ require_once __DIR__ . '/custom-app/bootstrap.php';
 function cellphones_portal_assets(): void 
 {
     $base = plugin_dir_url(__FILE__);
-    wp_enqueue_style('cellphones-portal', $base . 'assets/css/style.css', [], '1.2.5');
-    wp_enqueue_script('cellphones-portal', $base . 'assets/js/app.js', [], '1.0.3', true);
+    wp_enqueue_style('cellphones-portal', $base . 'assets/css/style.css', [], '1.4.1');
+    wp_enqueue_script('cellphones-portal', $base . 'assets/js/app.js', [], '1.2.1', true);
+    wp_localize_script('cellphones-portal','CPS_STORE',[
+        'ajax'=>admin_url('admin-ajax.php'), 'nonce'=>wp_create_nonce('cps_store'),
+        'user'=>get_current_user_id(), 'assets'=>$base . 'assets/', 'logout'=>html_entity_decode(wp_logout_url(home_url('/'))),
+        'reset'=>wp_lostpassword_url(home_url('/')),
+    ]);
     wp_add_inline_script(
         'cellphones-portal',
         'window.CELLPHONES_API_URL = ' . wp_json_encode($base . 'api.php') . ';',

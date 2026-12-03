@@ -57,6 +57,7 @@
                         <button class="nav-link" data-view="warranty">
                             Bảo hành & Tra cứu
                         </button>
+                        <button class="nav-link" type="button" data-account hidden>Tài khoản</button>
                         <button class="nav-link nav-cart" data-view="cart">
                             Giỏ hàng
                             <span class="cart-badge" id="cart-count">0</span>
@@ -72,6 +73,10 @@
                     aria-labelledby="products-title"
                 >
                     <div class="hero shell">
+                        <div class="hero-copy">
+                            <h1 id="products-title">Điện thoại, máy tính<br />và phụ kiện.</h1>
+                            <a class="catalog-link" href="#catalog">Xem danh mục</a>
+                        </div>
                         <img
                             class="hero-image"
                             src="assets/tech-hero.webp"
@@ -225,7 +230,7 @@
                     </div>
                     <div class="shell catalog-panel" id="catalog">
                         <div class="catalog-head">
-                            <h2>Danh mục sản phẩm</h2>
+                            <h2 id="products-catalog-title" tabindex="-1">Danh mục sản phẩm</h2>
                             <p id="source-label" role="status">
                                 Đang tải danh mục…
                             </p>
@@ -236,17 +241,20 @@
                             id="category-filters"
                             aria-label="Lọc danh mục"
                         ></div>
-                        <label class="stock-filter"
+                        <div class="catalog-tools"><label class="stock-filter"
                             ><input id="stock-only" type="checkbox" />
                             <span
-                                >Chỉ hiện sản phẩm có sẵn tại quầy</span
-                            ></label
-                        >
-                        <p
-                            class="sr-only"
-                            id="filter-summary"
-                            role="status"
-                        ></p>
+                                >Chỉ hiện sản phẩm còn hàng</span
+                            ></label>
+                            <label class="catalog-sort">Sắp xếp
+                                <select id="product-sort">
+                                    <option value="stock">Ưu tiên sẵn hàng</option>
+                                    <option value="asc">Giá thấp đến cao</option>
+                                    <option value="desc">Giá cao đến thấp</option>
+                                </select>
+                            </label>
+                        </div>
+                        <p id="filter-summary" role="status"></p>
                         <div id="product-grid" class="product-grid">
                             <div class="loading-grid">Đang tải sản phẩm…</div>
                         </div>
@@ -365,6 +373,7 @@
                                 Sản phẩm đã chọn
                             </h2>
                             <div id="cart-items"></div>
+                            <p id="cart-sync" role="status"></p>
                             <div class="totals">
                                 <span
                                     >Tạm tính
@@ -384,6 +393,9 @@
                             novalidate
                         >
                             <h2>Thông tin nhận hàng</h2>
+                            <label>Phương thức thanh toán
+                                <select name="payment"><option value="cod">Thanh toán khi nhận hàng</option><option value="test" hidden>Thanh toán thử · 0 ₫ thu thực tế</option></select>
+                            </label>
                             <label
                                 >Họ và tên *<input
                                     name="customer_name"
@@ -678,6 +690,34 @@
                     </section>
                 </div>
             </footer>
+            <dialog id="shop-account" aria-labelledby="account-title">
+                <form method="dialog" class="dialog-close"><button>Đóng</button></form>
+                <h2 id="account-title">Tài khoản CellphoneS</h2>
+                <form id="account-form">
+                    <div class="account-tabs"><button type="button" data-auth="login" aria-pressed="true">Đăng nhập</button><button type="button" data-auth="register" aria-pressed="false">Đăng ký</button></div>
+                    <label data-register hidden>Họ và tên<input name="name" autocomplete="name" maxlength="100"></label>
+                    <label data-register hidden>Số điện thoại<input name="phone" type="tel" autocomplete="tel" pattern="0[35789][0-9]{8}"></label>
+                    <label>Email<input name="email" type="email" required autocomplete="email"></label>
+                    <label>Mật khẩu<input name="password" type="password" required autocomplete="current-password"></label>
+                    <button class="primary" type="submit">Đăng nhập</button>
+                    <a data-password-reset>Quên mật khẩu?</a>
+                </form>
+                <div data-profile hidden><p data-profile-name></p><p data-profile-email></p><p data-last-receipt hidden></p><a data-logout>Đăng xuất</a></div>
+                <p data-auth-status role="status"></p>
+            </dialog>
+            <dialog id="product-detail" aria-labelledby="product-detail-title">
+                <form method="dialog"><button aria-label="Đóng chi tiết sản phẩm" autofocus>Đóng</button></form>
+                <p class="meta" data-detail-code></p>
+                <figure class="product-photo"><img data-detail-photo alt=""><figcaption data-detail-caption></figcaption></figure>
+                <h2 id="product-detail-title"></h2>
+                <p class="price" data-detail-price></p>
+                <p class="stock" data-detail-stock></p>
+                <p class="desc" data-detail-desc></p>
+                <dl class="product-specs" data-detail-specs></dl>
+                <a data-photo-source target="_blank" rel="noopener noreferrer" hidden>Tham khảo dòng sản phẩm tại CellphoneS</a>
+                <div class="card-actions"><button type="button" data-detail-consult>Yêu cầu tư vấn</button>
+                    <button type="button" class="add" data-detail-add>Thêm vào giỏ</button></div>
+            </dialog>
             <div
                 class="toast"
                 id="toast"

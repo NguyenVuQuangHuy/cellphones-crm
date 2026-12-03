@@ -84,6 +84,24 @@ function cps_imei_records(string $imei): array {
     return $rows ?: [];
 }
 
+function cps_imei_warranty_summary(): array
+{
+    global $wpdb;
+    cps_imei_schema();
+    $table = $wpdb->prefix . 'cellphones_warranty_records';
+    $rows = $wpdb->get_results("SELECT branch_code, COUNT(*) AS records FROM `$table` GROUP BY branch_code", ARRAY_A);
+    if ($wpdb->last_error) {
+        throw new DomainException('Chưa đọc được số lượng hồ sơ bảo hành. Vui lòng thử lại.');
+    }
+    $counts = array_fill_keys(array_keys(CPS_IMEI_LOCATIONS), 0);
+    foreach ($rows as $row) {
+        $branch = $row['branch_code'] ?: 'Chưa xác định chi nhánh';
+        $counts[$branch] = ($counts[$branch] ?? 0) + (int) $row['records'];
+    }
+    return ['tổng số hồ sơ' => array_sum($counts), 'theo chi nhánh' => $counts,
+        'nguồn' => 'Hồ sơ bảo hành đã đồng bộ trên cổng nhân viên', 'thời điểm' => wp_date(DATE_ATOM)];
+}
+
 function cps_imei_list_records(mixed $search, int $page): array
 {
     global $wpdb;

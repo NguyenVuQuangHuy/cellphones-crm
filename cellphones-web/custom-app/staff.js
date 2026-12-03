@@ -35,6 +35,23 @@ function cpsImeiDetails(value) {
   return list;
 }
 
+// Keep model text inert while formatting emphasis, inline code and list markers.
+function cpsImeiAnswer(text) {
+  const fragment = document.createDocumentFragment();
+  for (const part of text.replace(/^[-*] /gm, "• ").split(/(\*\*[^*\n]+\*\*|`[^`\n]+`)/g)) {
+    if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+      const bold = document.createElement("strong");
+      bold.textContent = part.slice(2, -2);
+      fragment.append(bold);
+    } else if (part.startsWith("`") && part.endsWith("`") && part.length > 2) {
+      const code = document.createElement("code");
+      code.textContent = part.slice(1, -1);
+      fragment.append(code);
+    } else fragment.append(part);
+  }
+  return fragment;
+}
+
 document.querySelectorAll(".cps-imei").forEach(portal => {
   const find = selector => portal.querySelector(selector);
   const input = find("[data-filter]");
@@ -42,6 +59,8 @@ document.querySelectorAll(".cps-imei").forEach(portal => {
   const next = find("[data-next]");
   const detail = find("[data-detail]");
   const thread = find(".imei-thread");
+  const chat = find("[data-chat]");
+  let selected;
   const history = [];
   let page = 1;
   let listVersion = 0;
@@ -67,9 +86,27 @@ document.querySelectorAll(".cps-imei").forEach(portal => {
     return packet.data;
   }
 
-  async function openDevice(imei) {
+  function closeDetail() {
+    detailVersion++;
+    find(".imei-detail").hidden = true;
+    detail.replaceChildren();
+    selected?.closest("tr").classList.remove("is-selected");
+    selected = null;
+  }
+
+  find("[data-close]").onclick = () => {
+    selected?.focus();
+    closeDetail();
+  };
+
+  async function openDevice(imei, button) {
+    closeDetail();
     const version = ++detailVersion;
+    selected = button;
+    button.closest("tr").classList.add("is-selected");
+    find(".imei-detail").hidden = false;
     detail.textContent = "Đang đọc hồ sơ…";
+    find("[data-close]").focus();
     try {
       const data = await request("staff/imei/lookup", {imei});
       if (version === detailVersion) detail.replaceChildren(cpsImeiDetails(data));
@@ -92,13 +129,13 @@ document.querySelectorAll(".cps-imei").forEach(portal => {
         const button = document.createElement("button");
         button.className = "imei-link";
         button.textContent = record.imei;
-        button.addEventListener("click", () => openDevice(record.imei));
+        button.addEventListener("click", () => openDevice(record.imei, button));
         row.insertCell().append(button);
         for (const field of ["branch_code", "purchase_date", "warranty_end"]) {
           row.insertCell().textContent = record[field] || "—";
         }
       }
-      find("[data-list-status]").textContent = data.rows.length ? "" :
+      find("[data-list-status]").textContent = data.rows.length ? `${data.rows.length} hồ sơ trên trang` :
         (input.value ? "Không tìm thấy mã máy phù hợp." : "Chưa có hồ sơ bảo hành.");
       next.disabled = !data.has_next;
     } catch (error) {
@@ -111,8 +148,7 @@ document.querySelectorAll(".cps-imei").forEach(portal => {
 
   function changePage(number) {
     page = number;
-    detailVersion++;
-    detail.replaceChildren();
+    closeDetail();
     loadList();
   }
   input.addEventListener("input", () => {
@@ -134,21 +170,38 @@ document.querySelectorAll(".cps-imei").forEach(portal => {
     return item;
   }
 
-  find("[data-chat]").addEventListener("submit", async event => {
+  find(".imei-starters").addEventListener("click", event => {
+    const prompt = event.target.closest("[data-prompt]");
+    if (!prompt) return;
+    chat.elements.message.value = prompt.textContent.trim();
+    chat.elements.message.focus();
+    chat.requestSubmit();
+  });
+  chat.elements.message.addEventListener("keydown", event => {
+    if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+      event.preventDefault();
+      if (!chat.querySelector("button").disabled) chat.requestSubmit();
+    }
+  });
+  chat.addEventListener("submit", async event => {
     event.preventDefault();
     const form = event.currentTarget;
     const message = form.elements.message.value.trim();
     const send = form.querySelector("button");
     if (!message || send.disabled) return;
     send.disabled = true;
+    find(".imei-starters").hidden = true;
     form.elements.message.value = "";
     bubble("user", message);
     const reply = bubble("assistant", "Đang trả lời…");
     try {
-      const data = await request("staff/copilot/chat", {message, history: history.slice(-8)});
-      reply.textContent = data["Trả lời"];
-      history.push({role: "user", text: message}, {role: "model", text: reply.textContent});
+      const data = await request("staff/copilot/chat", {message, history});
+      const answer = data["Trả lời"];
+      reply.replaceChildren(cpsImeiAnswer(answer));
+      history.push({role: "user", text: message}, {role: "model", text: answer});
+      if (history.length > 24) history.splice(0, history.length - 24);
     } catch (error) {
+      reply.classList.add("error");
       reply.textContent = error.message;
       if (!form.elements.message.value) form.elements.message.value = message;
     } finally {

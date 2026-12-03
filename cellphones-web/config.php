@@ -49,5 +49,5 @@ if (!defined('CELLPHONES_WEBHOOK_SECRET')) {
 }
 define('CPS_IMEI_GEMINI_MODEL', (string) ($settings['CPS_IMEI_GEMINI_MODEL'] ?? GEMINI_MODEL));
 
-define('CACHE_TTL_SECONDS', 300);
+define('CACHE_TTL_SECONDS', $cacheTtl);
 define('DEMO_PREFIX', '[WP-DEMO]');

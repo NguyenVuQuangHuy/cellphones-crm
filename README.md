@@ -16,23 +16,7 @@ Nếu GitHub yêu cầu xác thực, dùng tài khoản đã được cấp quy�
 
 ## 2. Tạo cấu hình
 
-Tạo file `.env` cùng thư mục với `docker-compose.yml`. Sao chép nội dung dưới đây và thay hai mật khẩu mẫu bằng hai giá trị riêng trước khi khởi động. Dùng mật khẩu ngẫu nhiên gồm chữ và số để tương thích với cách Docker Compose và PHP đọc file.
-
-```dotenv
-WP_DB_NAME=cellphones_wp
-WP_DB_USER=cellphones
-WP_DB_PASSWORD=CHANGE_ME_DB_PASSWORD
-WP_DB_ROOT_PASSWORD=CHANGE_ME_ROOT_PASSWORD
-
-MOCK_MODE=true
-ODOO_BASE_URL=
-ODOO_DB=
-ODOO_USER_API_KEY=
-CACHE_TTL_SECONDS=300
-
-GEMINI_API_KEY=
-CELLPHONES_WEBHOOK_SECRET=
-```
+Sao chép `.env.example` thành `.env` cùng thư mục với `docker-compose.yml`. Trước khi khởi động, thay hai mật khẩu mẫu bằng hai giá trị riêng. Dùng mật khẩu ngẫu nhiên gồm chữ và số để tương thích với cách Docker Compose và PHP đọc file.
 
 Giữ `.env` ngoài Git. File `cellphones-web/config.php` có sẵn trong repository và đọc cấu hình từ `.env` được mount ở chế độ chỉ đọc trong container.
 
@@ -59,6 +43,22 @@ Docker chỉ lắng nghe trên `127.0.0.1:8081`. Nếu cổng bị chiếm, đ�
 3. Mở trang chủ và kiểm tra nhãn nguồn dữ liệu. `Dữ liệu Odoo` cho biết danh mục được lấy từ Odoo. `Dữ liệu cache Odoo` cho biết danh mục đang được đọc từ bộ nhớ đệm. Nguồn dự phòng cho biết danh mục đang dùng dữ liệu mẫu.
 
 Chế độ kết nối Odoo có thể tạo hồ sơ CRM, đơn bán hàng và phiếu bảo hành. Chỉ gửi biểu mẫu thử bằng dữ liệu được phép dùng trong môi trường của nhóm.
+
+### Bán hàng, tài khoản và thanh toán thử
+
+Khách đăng ký tại **Đăng nhập → Đăng ký** trên trang chủ. WordPress quản lý mật khẩu. Khi bật kết nối Odoo, website tạo liên hệ có tên, email, số điện thoại và mã tham chiếu riêng. Những lần đăng nhập sau dùng lại liên hệ đó.
+
+Giỏ của khách vãng lai được lưu trên trình duyệt. Khi khách đăng nhập qua cửa hàng, website gộp giỏ này vào giỏ của tài khoản. Thêm, xóa hoặc đổi số lượng sau khi đăng nhập sẽ cập nhật các dòng trên cùng một báo giá nháp trong Odoo Sales.
+
+Để thử thanh toán, mở **Giỏ hàng → Thông tin nhận hàng**, chọn **Thanh toán thử**, điền địa chỉ và gửi. Trang hiển thị mã báo giá cùng tổng tiền do Odoo tính. Báo giá có ghi chú TEST, chi nhánh và thông tin nhận hàng. Số tiền thực thu là 0 đồng. Có thể đối chiếu mã vừa nhận trong Odoo Sales.
+
+### Hiển thị và cập nhật sản phẩm
+
+Trong chế độ kết nối Odoo, website lấy các biến thể đang hoạt động và được phép bán, có mã nội bộ bắt đầu bằng `SP-` hoặc đã bật xuất bản website trong Odoo. Sửa tên, giá, tồn kho, mô tả bán hàng, thuộc tính biến thể hoặc ảnh trên Odoo để thay đổi nội dung hiển thị. Lưu trữ sản phẩm hoặc tắt quyền bán để gỡ khỏi danh mục.
+
+Trang danh mục đang mở kiểm tra lại mỗi 60 giây và khi người dùng quay lại tab. Máy chủ dùng bộ nhớ đệm tối đa 60 giây theo `CACHE_TTL_SECONDS`. Khi kiểm thử có thể đặt giá trị này bằng `0` rồi tải lại trang để đọc trực tiếp. Trong chế độ mô phỏng, website lấy sản phẩm từ tệp dữ liệu mẫu.
+
+Ảnh của biến thể trong Odoo được ưu tiên. Khi thiếu ảnh, danh mục dùng ảnh dòng máy đã đối chiếu theo mã và tên, có liên kết nguồn ở phần chi tiết. Các sản phẩm còn lại dùng ảnh nhóm có chú thích “Ảnh minh họa”.
 
 ### Triển khai HTTPS và đồng bộ IMEI
 

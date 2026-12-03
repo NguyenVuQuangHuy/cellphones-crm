@@ -104,6 +104,8 @@ function cps_imei_handle_request(WP_REST_Request $request)
                 return new WP_Error('cellphones_imei_route', 'Không tìm thấy chức năng.', ['status' => 404]);
         }
         return ['ok' => true, 'data' => $result];
+    } catch (CPS_IMEI_Chat_Exception $error) {
+        return new WP_Error('cellphones_chat_error', $error->getMessage(), ['status' => $error->getCode()]);
     } catch (InvalidArgumentException | DomainException $error) {
         return new WP_Error('cellphones_imei_error', $error->getMessage(), ['status' => 400]);
     } catch (Throwable $error) {

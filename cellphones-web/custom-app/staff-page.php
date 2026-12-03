@@ -14,32 +14,46 @@ function cps_imei_staff_page(): string
     if (!cps_imei_staff_allowed()) {
         return '<p>Tài khoản chưa được cấp quyền tra cứu IMEI.</p>';
     }
-    wp_enqueue_style('cps-imei', plugins_url('staff.css', __FILE__), [], '2.0');
-    wp_enqueue_script('cps-imei', plugins_url('staff.js', __FILE__), [], '2.0', true);
+    wp_enqueue_style('cps-imei', plugins_url('staff.css', __FILE__), [], '2.2');
+    wp_enqueue_script('cps-imei', plugins_url('staff.js', __FILE__), [], '2.2', true);
     ob_start();
     ?>
     <main class="cps-imei" data-rest="<?= esc_url(rest_url('cellphones/v1/')) ?>" data-nonce="<?= esc_attr(wp_create_nonce('wp_rest')) ?>">
-        <header class="imei-bar"><strong>CellphoneS <span>/ Cổng nhân viên</span></strong>
-            <a href="<?= esc_url(home_url('/')) ?>">Về website</a></header>
+        <header class="imei-bar"><div class="imei-bar-inner">
+            <div class="imei-brand"><img src="<?= esc_url(plugins_url('../assets/cellphones-mark.svg', __FILE__)) ?>" alt="" width="38" height="38">
+                <div><strong>CellphoneS</strong><span>Cổng nhân viên</span></div></div>
+            <a href="<?= esc_url(home_url('/')) ?>">Cổng khách hàng</a>
+        </div></header>
         <div class="imei-workspace">
-            <section>
+            <section class="imei-records">
                 <h1>Hồ sơ bảo hành</h1>
+                <a class="imei-jump" href="#imei-copilot">Mở Gemini Copilot ↓</a>
+                <div class="imei-register">
                 <label class="imei-search">Lọc theo IMEI / serial
-                    <input type="search" maxlength="64" autocomplete="off" placeholder="Nhập mã máy" data-filter>
+                    <input type="search" maxlength="64" autocomplete="off" placeholder="Nhập toàn bộ hoặc một phần mã máy" data-filter>
                 </label>
                 <div class="imei-scroll"><table>
                     <thead><tr><th>IMEI / serial</th><th>Nơi giao</th><th>Ngày mua</th><th>Hết hạn</th></tr></thead>
                     <tbody></tbody>
                 </table></div>
-                <p data-list-status role="status"></p>
+                <div class="imei-list-footer"><p data-list-status role="status"></p>
                 <nav aria-label="Phân trang hồ sơ"><button data-prev disabled>Trang trước</button>
                     <span data-page></span><button data-next disabled>Trang sau</button></nav>
-                <section data-detail aria-live="polite"></section>
+                </div></div>
+                <section class="imei-detail" hidden><header><h2>Chi tiết hồ sơ</h2><button type="button" data-close>Đóng</button></header>
+                    <div data-detail aria-live="polite"></div></section>
             </section>
-            <aside><h2>Gemini Copilot</h2>
+            <aside class="imei-copilot" id="imei-copilot" aria-labelledby="imei-chat-title">
+                <header><span class="imei-spark" aria-hidden="true">✦</span><h2 id="imei-chat-title">Gemini Copilot</h2></header>
+                <div class="imei-chat-body">
+                <div class="imei-starters"><p>Bạn muốn tìm hiểu điều gì?</p>
+                    <button type="button" data-prompt>Có bao nhiêu hồ sơ bảo hành?</button>
+                    <button type="button" data-prompt>So sánh số hồ sơ giữa các chi nhánh.</button>
+                </div>
                 <div class="imei-thread" role="log" aria-label="Cuộc trò chuyện"></div>
+                </div>
                 <form data-chat><label for="imei-message">Tin nhắn</label>
-                    <div><input id="imei-message" name="message" placeholder="Nhắn Gemini…" maxlength="1500" required autocomplete="off">
+                    <div><textarea id="imei-message" name="message" rows="2" placeholder="Hỏi Gemini hoặc đặt câu hỏi tiếp…" maxlength="1500" required></textarea>
                     <button>Gửi</button></div>
                 </form>
             </aside>

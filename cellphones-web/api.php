@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-require_once __DIR__ . '/odoo-client.php';
+require_once __DIR__ . '/catalog.php';
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 
@@ -74,50 +74,12 @@ function created_id(array $response): int {
     throw new RuntimeException('Odoo không trả về ID bản ghi mới.');
 }
 
-function products(): array {
-    $fallback = __DIR__ . '/data/products_fallback.json';
-    $cache = __DIR__ . '/cache/products.json';
-    if (MOCK_MODE) return [
-        'items' => json_decode((string)file_get_contents($fallback), true),
-        'source' => 'mock_fallback'
-    ];
-    if (is_file($cache) && time() - filemtime($cache) < CACHE_TTL_SECONDS) return [
-        'items' => json_decode((string)file_get_contents($cache), true),
-        'source' => 'cache'
-    ];
-    try {
-        $rows = result_rows(odoo_call('product.product', 'search_read', [
-            'domain' => [['default_code', 'ilike', 'SP-']],
-            'fields' => ['id', 'default_code', 'name', 'list_price', 'qty_available', 'description_sale'],
-            'limit' => 100
-        ]));
-        foreach ($rows as &$row) $row['category'] = product_category((string) ($row['default_code'] ?? ''));
-        unset($row);
-        file_put_contents($cache, json_encode($rows, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT), LOCK_EX);
-        return ['items' => $rows, 'source' => 'odoo_live'];
-    } catch (Throwable $e) {
-        error_log($e->getMessage());
-        return [
-            'items' => json_decode((string)file_get_contents($fallback), true),
-            'source' => 'fallback_on_error'
-        ];
-    }
-}
-
-function product_category(string $code): string {
-    return match (true) {
-        str_starts_with($code, 'SP-LAP-'), str_starts_with($code, 'SP-MAC-') => 'Laptop',
-        str_starts_with($code, 'SP-TAB-') => 'Tablet', str_starts_with($code, 'SP-SW-') => 'Đồng hồ thông minh',
-        str_starts_with($code, 'SP-AU-') => 'Âm thanh', str_starts_with($code, 'SP-PK-') => 'Phụ kiện',
-        default => 'Điện thoại'
-    };
-}
-
 function product_map(): array {
-    $list = json_decode((string)file_get_contents(__DIR__ . '/data/products_fallback.json'), true) ?: [];
-    $out = [];
-    foreach ($list as $item) $out[(int) $item['id']] = $item;
-    return $out;
+    $catalog = products();
+    if ($catalog['source'] === 'fallback_on_error') {
+        respond(false, 'CATALOG_UNAVAILABLE', 'Chưa xác nhận được danh mục từ Odoo. Vui lòng thử lại sau.', null, 503);
+    }
+    return array_column($catalog['items'], null, 'id');
 }
 
 function partner_for(string $name, string $phone, string $email, string $branch, string $segment = '', string $address = ''): array {
@@ -229,9 +191,9 @@ function create_lead(array $d): never {
         || !valid_email($email))
         fail('Vui lòng kiểm tra họ tên, số điện thoại, email, chi nhánh và nội dung tư vấn.');
     $productId = (int) ($d['product_id'] ?? 0);
-    $catalog = product_map();
-    $product = $catalog[$productId] ?? null;
-    $productName = clean_text($d['product_name'] ?? ($product['name'] ?? 'Nhu cầu mua hàng'), 200);
+    $product = $productId ? (product_map()[$productId] ?? null) : null;
+    if ($productId && !$product) fail('Sản phẩm đã thay đổi. Vui lòng tải lại danh mục và chọn lại.');
+    $productName = clean_text($product['name'] ?? $d['product_name'] ?? 'Nhu cầu mua hàng', 200);
     $partner = partner_for($name, $phone, $email, $branch, (string) ($d['customer_segment'] ?? ''));
     $ai = gemini_classify($note);
     if ($ai['category'] === 'Bảo hành' && !$ai['is_ambiguous']) {
@@ -308,6 +270,7 @@ function create_lead(array $d): never {
 }
 
 function create_order(array $d): never {
+    if (($d['payment'] ?? 'cod') !== 'cod') fail('Đăng nhập để sử dụng thanh toán thử.');
     $name = clean_text($d['customer_name'] ?? '', 120);
     $phone = normalize_phone($d['phone'] ?? '');
     $email = clean_text($d['email'] ?? '', 160);
@@ -317,6 +280,7 @@ function create_order(array $d): never {
     if ($name === ''
         || !valid_phone($phone)
         || !isset(BRANCHES[$branch])
+        || $address === ''
         || !valid_email($email)
         || !is_array($items)
         || !$items)
@@ -324,10 +288,15 @@ function create_order(array $d): never {
     $catalog = product_map();
     $lines = [];
     $mockTotal = 0.0;
+    $quantities = [];
     foreach ($items as $item) {
-        $id = (int) ($item['product_id'] ?? 0);
-        $qty = (int) ($item['qty'] ?? 0);
-        if (!isset($catalog[$id]) || $qty < 1 || $qty > 99) fail('Giỏ hàng chứa sản phẩm hoặc số lượng không hợp lệ.');
+        $id = filter_var($item['product_id'] ?? null, FILTER_VALIDATE_INT);
+        $qty = filter_var($item['qty'] ?? null, FILTER_VALIDATE_INT);
+        if (!isset($catalog[$id]) || !$qty || $qty < 1 || $qty > 99) fail('Giỏ hàng chứa sản phẩm hoặc số lượng không hợp lệ.');
+        $quantities[$id] = ($quantities[$id] ?? 0) + $qty;
+        if ($quantities[$id] > 99) fail('Mỗi sản phẩm được đặt tối đa 99 chiếc.');
+    }
+    foreach ($quantities as $id => $qty) {
         $lines[] = [0, 0, ['product_id' => $id, 'product_uom_qty' => $qty]];
         $mockTotal+=(float) $catalog[$id]['list_price'] * $qty;
     }
@@ -567,7 +536,7 @@ if (!in_array($action, ACTIONS, true)) respond(false, 'INVALID_ACTION', 'Hành �
 $data = is_array($body['data'] ?? null) ? $body['data'] : [];
 try {
     match ($action) {
-        'get_products' => respond(true, 'PRODUCTS_LOADED', 'Đã tải danh mục sản phẩm.', products()),
+        'get_products' => respond(true, 'PRODUCTS_LOADED', 'Đã tải danh mục sản phẩm.', storefront_catalog()),
         'create_lead' => create_lead($data),
         'create_order' => create_order($data),
         'create_ticket' => create_ticket($data),
