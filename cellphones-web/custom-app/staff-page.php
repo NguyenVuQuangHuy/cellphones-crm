@@ -20,7 +20,7 @@ function cps_imei_staff_page(): string
     ?>
     <main class="cps-imei" data-rest="<?= esc_url(rest_url('cellphones/v1/')) ?>" data-nonce="<?= esc_attr(wp_create_nonce('wp_rest')) ?>">
         <header class="imei-bar"><div class="imei-bar-inner">
-            <div class="imei-brand"><img src="<?= esc_url(plugins_url('../assets/cellphones-mark.svg', __FILE__)) ?>" alt="" width="38" height="38">
+            <div class="imei-brand"><img src="<?= esc_url(cellphones_portal_logo_url()) ?>" alt="" width="38" height="38">
                 <div><strong>CellphoneS</strong><span>Cổng nhân viên</span></div></div>
             <a href="<?= esc_url(home_url('/')) ?>">Cổng khách hàng</a>
         </div></header>
@@ -79,7 +79,9 @@ add_action('template_redirect', static function () {
     $page = cps_imei_staff_page();
     ?><!doctype html>
     <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Cổng nhân viên | CellphoneS</title><?php wp_print_styles(['cps-imei']); ?></head>
+    <title>Cổng nhân viên | CellphoneS</title>
+    <link rel="icon" type="image/svg+xml" sizes="any" href="<?= esc_url(cellphones_portal_logo_url()) ?>">
+    <?php wp_print_styles(['cps-imei']); ?></head>
     <body class="imei-app"><?= $page ?><?php wp_scripts()->do_items(['cps-imei'], 1); ?></body></html><?php
     exit;
 }, 0);

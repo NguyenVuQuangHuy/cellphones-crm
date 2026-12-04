@@ -14,6 +14,18 @@ require_once __DIR__ . '/store-account.php';
 // These APIs are provided by WordPress; the editor may not have its stubs indexed.
 // @intelephense-ignore-start
 
+function cellphones_portal_logo_url(): string
+{
+    return plugins_url('assets/cellphones-monogram.svg', __FILE__);
+}
+
+add_action('wp_head', static function () {
+    $page = get_queried_object();
+    if ($page instanceof WP_Post && (has_shortcode($page->post_content, 'cellphones_crm_portal') || has_shortcode($page->post_content, 'cellphones_staff_portal'))) {
+        echo '<link rel="icon" type="image/svg+xml" sizes="any" href="' . esc_url(cellphones_portal_logo_url()) . '">' . "\n";
+    }
+}, 100);
+
 function cellphones_portal_assets(): void 
 {
     $base = plugin_dir_url(__FILE__);
@@ -41,8 +53,8 @@ function cellphones_portal_shortcode(): string
     cellphones_portal_assets();
     $content = preg_replace('/\s*<script[^>]*src="assets\/js\/app\.js"[^>]*><\/script>/i', '', $matches[1]);
     $content = str_replace(
-        ['assets/tech-hero.webp', 'assets/cellphones-mark.svg'],
-        [plugin_dir_url(__FILE__) . 'assets/tech-hero.webp', plugin_dir_url(__FILE__) . 'assets/cellphones-mark.svg'],
+        ['assets/tech-hero.webp', 'assets/cellphones-monogram.svg'],
+        [plugin_dir_url(__FILE__) . 'assets/tech-hero.webp', cellphones_portal_logo_url()],
         $content
     );
     $configPath = __DIR__ . '/config.php';
