@@ -23,7 +23,7 @@ services:
                 condition: service_healthy
         ports:
             - "127.0.0.1:8081:80"
-        environment:
+        environment: &wordpress_db
             WORDPRESS_DB_HOST: database:3306
             WORDPRESS_DB_USER: ${WP_DB_USER:?Set WP_DB_USER in .env}
             WORDPRESS_DB_PASSWORD: ${WP_DB_PASSWORD:?Set WP_DB_PASSWORD in .env}
@@ -32,6 +32,27 @@ services:
             - ./.env:/run/secrets/cellphones.env:ro
             - cellphones_wp_files:/var/www/html
             - ./cellphones-web:/var/www/html/wp-content/plugins/cellphones-portal
+
+    warranty-sync:
+        image: wordpress:php8.3-apache
+        restart: unless-stopped
+        user: www-data
+        depends_on:
+            - wordpress
+        environment: *wordpress_db
+        volumes:
+            - ./.env:/run/secrets/cellphones.env:ro
+            - cellphones_wp_files:/var/www/html:ro
+            - ./cellphones-web:/var/www/html/wp-content/plugins/cellphones-portal:ro
+        entrypoint: ["/bin/sh", "-c"]
+        command:
+            - |
+              while true; do
+                if [ -f /var/www/html/wp-config.php ]; then
+                  php /var/www/html/wp-content/plugins/cellphones-portal/custom-app/import-deliveries.php --missing-batch
+                fi
+                sleep 60
+              done
 
 volumes:
     cellphones_wp_db:

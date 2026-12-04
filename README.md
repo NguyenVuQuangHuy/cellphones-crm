@@ -120,6 +120,8 @@ Dùng tài khoản và sản phẩm thử với `MOCK_MODE=false`. Mỗi bước
 
 ### Triển khai HTTPS và đồng bộ IMEI
 
+Khi chạy `docker compose up -d`, dịch vụ `warranty-sync` đọc các dòng giao hàng từ Odoo theo đợt 50 dòng, nghỉ 60 giây giữa các đợt. Dịch vụ chỉ chạy đồng bộ khi plugin đang bật và `MOCK_MODE=false`. Dịch vụ bổ sung hồ sơ còn thiếu cho máy quản lý theo serial, đã giao cho khách theo đơn bán. Cách này dùng được ở localhost ngay cả khi webhook của Odoo trỏ về một máy chủ khác. Cổng nhân viên đang mở làm mới danh sách mỗi 30 giây. Xem log bằng `docker compose logs --tail=50 warranty-sync`.
+
 1. Nếu cần truy cập từ bên ngoài máy chủ, đặt reverse proxy HTTPS trước WordPress, chuyển tiếp về `127.0.0.1:8081` và cấu hình URL WordPress theo tên miền HTTPS. Với proxy chạy trên cùng máy chủ, giữ nguyên cấu hình cổng loopback. Cấu hình WordPress nhận diện HTTPS từ proxy tin cậy.
 2. Để bật webhook, đặt `CELLPHONES_WEBHOOK_SECRET` là chuỗi ngẫu nhiên tối thiểu 32 ký tự trong `.env`, rồi chạy lại lệnh áp dụng cấu hình. Bên gửi xác thực bằng header `X-Cellphones-Webhook`. Nếu Odoo Studio không hỗ trợ header tùy chỉnh, dùng đầu chuyển tiếp xác thực nguồn Odoo trước khi thêm header.
 3. Cấu hình Automation của Odoo gửi ID phiếu giao `stock.picking` khi phiếu giao bán cho khách chuyển sang `done`, và gửi ID `helpdesk.ticket` khi tạo hoặc thay đổi các trường đầu vào liên quan đến bảo hành. Dùng các đường dẫn sau trên tên miền HTTPS của WordPress.

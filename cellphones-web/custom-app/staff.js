@@ -64,6 +64,8 @@ document.querySelectorAll(".cps-imei").forEach(portal => {
   const history = [];
   let page = 1;
   let listVersion = 0;
+  let renderedList = "";
+  let listPending = false;
   let detailVersion = 0;
   let timer;
 
@@ -115,15 +117,22 @@ document.querySelectorAll(".cps-imei").forEach(portal => {
     }
   }
 
-  async function loadList() {
+  async function loadList(background = false) {
+    if (background && (listPending || !find(".imei-detail").hidden || portal.querySelector("tbody :focus"))) return;
     const version = ++listVersion;
     const body = find("tbody");
-    previous.disabled = next.disabled = true;
-    body.replaceChildren();
-    find("[data-list-status]").textContent = "Đang tải hồ sơ…";
+    listPending = true;
+    if (!background) {
+      previous.disabled = next.disabled = true;
+      find("[data-list-status]").textContent = "Đang tải hồ sơ…";
+    }
     try {
       const data = await request("staff/imei/records", {page, search: input.value});
       if (version !== listVersion) return;
+      const snapshot = JSON.stringify([page, input.value, data]);
+      if (background && (snapshot === renderedList || !find(".imei-detail").hidden || portal.querySelector("tbody :focus"))) return;
+      renderedList = snapshot;
+      body.replaceChildren();
       for (const record of data.rows) {
         const row = body.insertRow();
         const button = document.createElement("button");
@@ -140,7 +149,13 @@ document.querySelectorAll(".cps-imei").forEach(portal => {
       next.disabled = !data.has_next;
     } catch (error) {
       if (version !== listVersion) return;
-      find("[data-list-status]").textContent = error.message;
+      if (!background) {
+        renderedList = "";
+        body.replaceChildren();
+        find("[data-list-status]").textContent = error.message;
+      }
+    } finally {
+      if (version === listVersion) listPending = false;
     }
     find("[data-page]").textContent = "Trang " + page;
     previous.disabled = page === 1;
@@ -160,6 +175,9 @@ document.querySelectorAll(".cps-imei").forEach(portal => {
   previous.onclick = () => changePage(page - 1);
   next.onclick = () => changePage(page + 1);
   loadList();
+  const refreshList = () => { if (!document.hidden) loadList(true); };
+  setInterval(refreshList, 30000);
+  document.addEventListener("visibilitychange", refreshList);
 
   function bubble(role, message) {
     const item = document.createElement("p");

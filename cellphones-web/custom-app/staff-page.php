@@ -15,7 +15,7 @@ function cps_imei_staff_page(): string
         return '<p>Tài khoản chưa được cấp quyền tra cứu IMEI.</p>';
     }
     wp_enqueue_style('cps-imei', plugins_url('staff.css', __FILE__), [], '2.2');
-    wp_enqueue_script('cps-imei', plugins_url('staff.js', __FILE__), [], '2.2', true);
+    wp_enqueue_script('cps-imei', plugins_url('staff.js', __FILE__), [], '2.3', true);
     ob_start();
     ?>
     <main class="cps-imei" data-rest="<?= esc_url(rest_url('cellphones/v1/')) ?>" data-nonce="<?= esc_attr(wp_create_nonce('wp_rest')) ?>">
